@@ -1,0 +1,41 @@
+"""Solución al problema 5 de la Fase 5 - Fundamentos de Programación.
+
+Calcula las horas semanales de cuatro recursos y clasifica la jornada.
+Los nombres y las horas son datos de ejemplo para demostrar la solución.
+"""
+
+# Cada fila contiene: nombre, lunes, martes, miércoles, jueves y viernes.
+recursos = [
+    ["Ana", 8, 8, 8, 8, 8],
+    ["Luis", 9, 9, 8, 9, 8],
+    ["Marta", 7, 7, 8, 8, 7],
+    ["Carlos", 10, 10, 10, 10, 10],
+]
+
+
+def calcular_total_semanal(registro):
+    """Suma las horas de lunes a viernes de un recurso."""
+    return sum(registro[1:])
+
+
+def clasificar_jornada(total_horas):
+    """Devuelve la clasificación indicada en el enunciado."""
+    if total_horas > 40:
+        return "Sobretiempo"
+    return "Horario estándar"
+
+
+def mostrar_informe(lista_recursos):
+    """Recorre los recursos y muestra el total y su clasificación."""
+    print("INFORME DE HORAS SEMANALES")
+    print("Recurso | Total de horas | Clasificación")
+    print("-" * 48)
+
+    for recurso in lista_recursos:
+        nombre = recurso[0]
+        total = calcular_total_semanal(recurso)
+        clasificacion = clasificar_jornada(total)
+        print(f"{nombre} | {total} | {clasificacion}")
+
+
+mostrar_informe(recursos)
